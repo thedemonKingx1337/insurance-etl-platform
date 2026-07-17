@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${POSTGRES_CONNECTION_STRING}"
+      ]
+    },
+    "filesystem": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "d:\\pbcode\\learn_Python\\insurance-etl-platform\\data"
+      ]
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp"
+    },
+    "fetch": {
+      "command": "C:\\Users\\aravi\\AppData\\Roaming\\Python\\Python312\\Scripts\\uvx.exe",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    }
+  }
+}

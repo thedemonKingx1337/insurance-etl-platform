@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    {
+      "id": "pg-connection-string",
+      "type": "promptString",
+      "description": "PostgreSQL connection string, e.g. postgresql://user:password@localhost:5432/insurance",
+      "password": true
+    }
+  ],
+  "servers": {
+    "postgres": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${input:pg-connection-string}"
+      ]
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}/data"
+      ]
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp"
+    },
+    "fetch": {
+      "type": "stdio",
+      "command": "C:\\Users\\aravi\\AppData\\Roaming\\Python\\Python312\\Scripts\\uvx.exe",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    }
+  }
+}
